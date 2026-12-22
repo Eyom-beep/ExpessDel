@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-offwhite font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-signal text-offwhite;
+  }
+}
+
+@layer components {
+  /* Overlay de bruit global (filtre SVG feTurbulence) */
+  .noise-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.05;
+  }
+
+  /* Boutons « magnétiques » */
+  .btn-magnetic {
+    transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: transform;
+  }
+  .btn-magnetic:hover {
+    transform: scale(1.03);
+  }
+
+  /* Lift des liens et éléments interactifs */
+  .link-lift {
+    transition:
+      transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      color 0.3s ease,
+      opacity 0.3s ease;
+  }
+  .link-lift:hover {
+    transform: translateY(-1px);
+  }
+
+  /* Surface des cartes */
+  .card-surface {
+    @apply rounded-[2rem] border border-ink/10 bg-offwhite shadow-[0_24px_60px_-32px_rgba(17,17,17,0.45)];
+  }
+
+  .section-label {
+    @apply font-mono text-[11px] uppercase tracking-[0.25em];
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
